@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171614" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Wishjar is a private wishlist for iPhone. Every wish becomes a sticker that tumbles into a glass jar. Drag it, shake it, and share your list as a picture.">
+<meta name="referrer" content="no-referrer">
+<title>Wishjar: your wishlist, in a jar</title>
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/BricolageGrotesque-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Figtree-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  /* The live jar runs only when motion is welcome; otherwise the still picture stays. */
+  (function (d) {
+    if (window.matchMedia && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      d.classList.add('live');
+      setTimeout(function () { if (!d.classList.contains('jar-ready')) d.classList.remove('live'); }, 6000);
+    }
+  })(document.documentElement);
+</script>
+<!-- Visit counting for the website only (Umami, no cookies). Counts on wishjar.love, nowhere else. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="73a0d6de-ad44-43dc-8535-946d591c79ff" data-domains="wishjar.love"></script>
+<script src="assets/matter.min.js" defer></script>
+<script src="assets/jar.js" defer></script>
+<script src="assets/party.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <a class="brand" href="./" aria-label="Wishjar home">
+    <img src="assets/icon-192.webp" alt="" width="40" height="40">
+    <span>Wishjar</span>
+  </a>
+</header>
+
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="pitch">
+      <h1 id="hero-title">Your wishlist, in&nbsp;a&nbsp;jar.</h1>
+      <p class="lede">Every wish becomes a sticker that tumbles into a glass jar.</p>
+
+      <!--
+        APP STORE LINK: the one placeholder. Replace href="#" with the real App Store URL
+        after release. While href is "#", the button reads "Coming soon to the App Store";
+        with a real URL it reads "Download on the App Store". Nothing else needs changing.
+      -->
+      <a class="store" data-appstore-link data-umami-event="App Store button" href="#">
+        <span class="store-soon">Coming soon to the App&nbsp;Store</span>
+        <span class="store-live">Download on the App&nbsp;Store</span>
+      </a>    </div>
+
+    <div class="stage" data-jar>
+      <div class="jar-card">
+        <picture>
+          <source srcset="assets/jar-dark.webp" media="(prefers-color-scheme: dark)">
+          <img class="jar-still" src="assets/jar-light.webp" width="531" height="780"
+               alt="A glass jar filled with cut-out stickers of wishes: headphones, sneakers, a teddy bear, a camera, a plant, a guitar and more.">
+        </picture>
+        <div class="jar-live" aria-label="A live jar of wish stickers. Drag a sticker and let go." role="group"></div>
+      </div>
+      <div class="controls" hidden>
+        <button type="button" class="chip chip-main" data-act="add">Add a wish</button>
+        <button type="button" class="chip" data-act="shake">Shake</button>
+        <button type="button" class="chip" data-act="tilt" aria-pressed="false" hidden>Tilt</button>
+        <span class="hint">Drag a sticker and let go.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="What Wishjar does">
+    <div class="fact">
+      <h2>From a photo or a link</h2>
+      <p>Snap it and the background is lifted off on your iPhone. Or paste a shop link, share from Safari, or pick a screenshot.</p>
+    </div>
+    <div class="fact">
+      <h2>A jar for every list</h2>
+      <p>For me, Home, Gift ideas. Prices in any currency, a Got it shelf, and lists to share as a picture or PDF.</p>
+    </div>
+    <div class="fact">
+      <h2>Yours alone</h2>
+      <p>Your wishes and photos are kept on your iPhone, with a backup file you can save yourself.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <p>&copy; 2026 Wishjar</p>
+  <nav aria-label="Footer">
+    <a href="privacy-policy.html">Privacy policy</a>
+    <a data-support-link href="mailto:ninaberghmans00@gmail.com">Support</a>
+  </nav>
+</footer>
+</body>
+</html>

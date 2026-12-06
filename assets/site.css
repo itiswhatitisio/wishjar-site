@@ -1,0 +1,280 @@
+/* Hallmark · v2.0.0 · direction: custom (the app's own system: Theme.swift tokens, bundled Bricolage Grotesque + Figtree) · genre: editorial · job: download · shape: single screen, pitch left and the live jar right, one quiet facts row, minimal footer (after the reference one-pager) · hero: split, product as the mark · nav: wordmark only · footer: copyright left, two links right · signature: the live jar, stickers drop and settle, Shake and Magic to try */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R5 V3 · weakest: V, the split hero is a common shape; kept because the owner asked for the reference's structure, and the live jar makes it specific */
+/* waive 58-sections: owner asked for a one-pager in the shape of a single-screen reference; three sections (hero, facts, footer) by request */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/BricolageGrotesque-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/Figtree-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Figtree";
+  src: url("fonts/Figtree-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  /* colours: the app's Theme.swift values */
+  --paper: light-dark(#f5f3ee, #171614);
+  --surface: light-dark(#ffffff, #232220);
+  --surface-2: light-dark(#ece9e2, #2e2c29);
+  --ink: light-dark(#1e1d1b, #eeebe5);
+  --muted: light-dark(#66625b, #a39e95);
+  --line: light-dark(#dedad2, #3b3935);
+  --accent: light-dark(#2b2a27, #e8e4dc);
+  --accent-hover: light-dark(#45433f, #ffffff);
+  --on-accent: light-dark(#ffffff, #141312);
+  --focus: light-dark(#1e1d1b, #eeebe5);
+  --shadow: light-dark(rgb(30 29 27 / 0.08), rgb(0 0 0 / 0.45));
+  --selection: light-dark(#ffd9c7, #5a2e22);
+
+  --font-display: "Bricolage Grotesque", ui-rounded, system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius-card: 2rem;
+  --radius-control: 0.875rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size-adjust: from-font;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--selection); color: var(--ink); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, p { margin: 0; }
+
+.wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  z-index: 10;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; }
+
+:where(a, button):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* header: wordmark only */
+.top { padding-block: 1.5rem 0; }
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.375rem;
+  letter-spacing: -0.02em;
+  border-radius: var(--radius-control);
+}
+.brand img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.625rem;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+/* hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+  padding-block: clamp(2rem, 5vh, 3.5rem) clamp(1.5rem, 4vh, 3rem);
+}
+.pitch { max-width: 34rem; }
+h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.lede {
+  margin-top: 1.25rem;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  color: var(--muted);
+  max-width: 26em;
+  text-wrap: pretty;
+}
+
+.store {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2rem;
+  min-height: 3.5rem;
+  padding: 0.875rem 1.625rem;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  box-shadow: 0 6px 20px var(--shadow);
+  transition: background-color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.store:hover { background: var(--accent-hover); }
+.store:active { transform: scale(0.98); }
+/* While the href is "#", show the pre-launch label and do not look clickable. */
+.store[href="#"] { cursor: default; }
+.store[href="#"]:hover { background: var(--accent); }
+.store[href="#"]:active { transform: none; }
+.store[href="#"] .store-live,
+.store:not([href="#"]) .store-soon { display: none; }
+
+.note {
+  margin-top: 1rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+/* the jar */
+.stage { justify-self: center; width: 100%; max-width: 26rem; }
+.jar-card {
+  position: relative;
+  aspect-ratio: 34 / 46;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: 0 1px 0 var(--line), 0 24px 60px -24px var(--shadow);
+  overflow: hidden;
+}
+.jar-still,
+.jar-live {
+  position: absolute;
+  inset: 6% 9% 5%;
+}
+.jar-still {
+  width: 82%;
+  height: 89%;
+  object-fit: contain;
+}
+.jar-live { overflow: visible; }
+.live .jar-still { visibility: hidden; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.controls[hidden], .chip[hidden] { display: none; }
+.chip {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease), transform 0.18s var(--ease);
+}
+.chip:hover { background: var(--surface-2); }
+.chip:active { transform: scale(0.97); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chip:disabled { opacity: 0.5; cursor: default; }
+.chip-main { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.chip-main:hover { background: var(--accent-hover); }
+.hint {
+  flex-basis: 100%;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* facts row */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding-block: 2rem clamp(2rem, 5vh, 3.5rem);
+  border-top: 1px solid var(--line);
+}
+.fact h2 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.fact p {
+  margin-top: 0.375rem;
+  color: var(--muted);
+  font-size: 1rem;
+  text-wrap: pretty;
+}
+
+/* footer */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 2rem;
+  padding-block: 1.5rem 2rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.foot nav { display: flex; gap: 1.5rem; }
+.foot a {
+  text-decoration: none;
+  border-radius: 0.25rem;
+}
+.foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 2.5rem 2rem;
+  }
+  .stage { max-width: 22rem; }
+  .facts { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .store, .chip { transition: none; }
+  .store:active, .chip:active { transform: none; }
+}
